@@ -1,4 +1,8 @@
-use gnw_render_probe::bounds::*;
+#[path = "../src/bounds.rs"]
+#[allow(dead_code)]
+mod bounds;
+
+use bounds::*;
 
 fn request(offset: u32, count: u32) -> Request {
     Request {
