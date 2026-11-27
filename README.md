@@ -86,7 +86,7 @@ Skyline standard-library source `fabcf8e5bebc0d31e33717778a89df97d2b0e443`;
 backing `nightly-2026-02-14`, custom toolchain `skyline-v3`.
 
 Install cargo-skyline and its Skyline toolchain following
-[the cargo-skyline project](https://github.com/ultimate-research/cargo-skyline).
+[the cargo-skyline project](https://github.com/jam1garner/cargo-skyline).
 Use isolated `CARGO_HOME` / `RUSTUP_HOME` to preserve an existing development setup.
 Run each command separately from the configured project environment:
 
