@@ -11,55 +11,50 @@ The game keeps its stock geometry and gameplay.
 · [Benchmark & settings](EDEN_BENCHMARK.md)
 · [Technical validation](VALIDATION.md)
 
-## Before → after → return control
-
-Re-verified **October 9, 2026**, using the corrected **`v0.1.1-experimental`** NRO.
-Four stock G&Ws idle on the Training stage, three CPUs set to Stop, one Eden
-instance, and the same executable and effective settings in all three passes.
-
-| 60-second window | Before — disabled | After — enabled | Return control — disabled |
-| --- | ---: | ---: | ---: |
-| **Median FPS** | **28.00** | **59.99** | **29.00** |
-| Mean FPS | 27.38 | 59.03 | 29.05 |
-| Sampled min–max FPS | 20.02–29.01 | 41.99–60.05 | 26.99–30.02 |
-| Median GPU utilization | 79% | 28% | 81% |
-
-| Before: plugin disabled | After: corrected plugin enabled |
-| --- | --- |
-| ![Four stock G&Ws before enabling the plugin](docs/evidence/2026-10-09/before.png) | ![Four stock G&Ws with the corrected plugin](docs/evidence/2026-10-09/after.png) |
-
-Full, unretouched screenshots taken immediately before each sample window.
-Extra CPU costume colors and idle animation phases are game-assigned and vary
-between launches. [Return-control screenshot](docs/evidence/2026-10-09/control.png).
-
-Each window contains 60 one-second CLI FPS observations after an additional
-30-second warm-up; every observation reported zero shaders compiling. This is
-about **2.07–2.14× median FPS** relative to the two disabled runs, not a claim of
-perfectly locked 60 FPS. No FPS mod, replacement skin, Training Modpack, Deluxe,
-or unsafe Eden readback bypass was loaded.
-
-**Test machine:** Surface Laptop Studio · Intel `i7-11370H` (4 cores / 8 threads)
-· 32 GiB RAM · RTX `3050 Ti Laptop` (4 GiB) · NVIDIA `610.57.04` · Ubuntu `26.04.1`.
-**Effective settings:** Vulkan, High/“ACCURATE” GPU accuracy, Docked `1×`, 100%
-speed limit, VSync **Immediate**, bilinear scaling, no AA or frame generation.
-[Full system specifications, all 26 settings, raw samples and method](EDEN_BENCHMARK.md).
-
 ## Current release
 
-Version **`0.1.1`** fixes the native Switch startup crash caused by missing inline
-system-call register clobbers. The operator reports the corrected mod working on
-Switch. Native Switch FPS has not been measured; online/desync compatibility has
-not been established. The release remains experimental.
+**gnw-render-fix v0.1.1-experimental** (2026-10-09) for players using stock Mr. Game & Watch. [Download](https://git.syntaxbyexample.com/intpa/gnw-render-fix/releases/tag/v0.1.1-experimental).
 
-The October 9 refresh adds evidence and documentation; the binary and tag are
-unchanged. [Startup diagnosis](SWITCH_BOOT_FIX.md).
+### What you need
 
-| Artifact | Identity |
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [latest](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up a failed module load. |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | [Skyline](https://git.syntaxbyexample.com/intpa/skyline) | Protects the log queue when multiple threads write. |
+| ARCropolis (tested loader) | [latest](https://github.com/Raytwo/ARCropolis/releases/latest) | [Patched builds](https://git.syntaxbyexample.com/intpa/ARCropolis) | Rebuilds invalid cache entries and limits the rejection log. |
+
+### Install
+
+1. Fully close Smash or Eden. Back up any older plugin outside the active plugins folder.
+2. Extract `gnw-render-fix-0.1.1-install.zip` at the SD root (in Eden, use the active profile’s SDMC).
+3. The only installed file is `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libgnw_render_probe.nro`. The loose NRO is an alternative download.
+4. Keep all other downloads on your computer. They contain documentation, screenshots, benchmark results, source, debugging files and checksums.
+
+**Update** — Replace the old 0.1.0 NRO. Keep Skyline, ARCropolis and your saves.
+
+**Uninstall** — Close Smash or Eden and remove the NRO from the plugins folder.
+
+### What changed
+
+| Change | Guide |
 | --- | --- |
-| Tag | `v0.1.1-experimental` |
-| Binary source | `a534bb533bc0bd5b2fd0af0c518da55647337c44` |
-| Installable file | `libgnw_render_probe.nro` — 528,384 bytes |
-| SHA-256 | `bceef1f09e4339149cdab8e7826d17492680add02307002b0a5d62033d1090c8` |
+| Fixes startup on physical Switch. | [Renderer and scope](https://git.syntaxbyexample.com/intpa/gnw-render-fix/src/tag/v0.1.1-experimental/README.md) |
+| Four stock fighters in Eden Training reached 59.99 median FPS, up from 28.00. | [Renderer and scope](https://git.syntaxbyexample.com/intpa/gnw-render-fix/src/tag/v0.1.1-experimental/README.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Corrected plugin starts | Yes | Yes |
+| Four-fighter FPS comparison | No | Yes |
+
+“No” means the release records no separate test for that feature.
+
+### Known limits
+
+Switch FPS and online synchronization remain unmeasured. Replacement skins fall outside the tested setup. [Renderer and scope](https://git.syntaxbyexample.com/intpa/gnw-render-fix/src/tag/v0.1.1-experimental/README.md).
 
 ## What it changes
 
@@ -82,30 +77,6 @@ shader-code fingerprint, mapped memory validation, the 40 stock skinned objects,
 buffer sizes, strides, constants and dispatch dimensions. Command-buffer state
 is discarded at recording/lifetime boundaries and nested command streams.
 Tracking and logging have fixed limits; exhausted tracking falls back unchanged.
-
-## Install and roll back
-
-Tested: Smash Ultimate **13.0.5**, Skyline with the existing ARCropolis loader,
-Linux Eden, Vulkan, accurate GPU setting, stock assets. Exact loader and executable
-hashes are in the [benchmark](EDEN_BENCHMARK.md). The release NRO has the experimental
-range-probe feature enabled. Source builds are **log-only by default**.
-
-1. Stop Eden completely. Identify the SDMC directory in the profile actually
-   used by your Eden launcher. Do not assume a default path or overwrite saves.
-2. Back up any existing file with the same name.
-3. Copy `libgnw_render_probe.nro` to
-   `SDMC/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`.
-4. Retain the existing Skyline installation and ARCropolis. Disable other G&W
-   render/skin/FPS experiments for the comparison.
-5. Restart Eden. For diagnostic logs enable `Debug.Emulated:Info`. Look for
-   `gnw-render-probe v4 RANGE_EXPERIMENT`, `shader code ... verified=true` and
-   `RANGE ... restored=true`. Logs stop after 512 lines intentionally.
-
-Rollback: stop Eden, move this NRO out of the plugin directory, restart.
-No saves or settings need restoring for this plugin alone.
-
-Do not enable the separate Eden `EDEN_GNW_DEMAND_READBACK` diagnostic while
-testing this NRO. This project does not need a custom readback bypass.
 
 ## Build
 
