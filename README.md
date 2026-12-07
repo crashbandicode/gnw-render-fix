@@ -120,8 +120,7 @@ refresh re-tested that same binary; it did not rebuild it. Historical builds use
 4 GiB, no swap, two jobs and a 900-second watchdog. Current live runs used 8 GiB,
 no swap, a 1,800-second limit and background Xwayland.
 
-See [VALIDATION.md](VALIDATION.md) for evidence and limits, and
-[YOGA_HANDOFF.md](YOGA_HANDOFF.md) for the requested desync test plan.
+See [VALIDATION.md](VALIDATION.md) for evidence and limits.
 
 ## Repository and evidence
 
