@@ -6,12 +6,14 @@ An experimental Rust Skyline plugin for Super Smash Bros. Ultimate. It narrows
 one verified shader's writable buffer range, then restores the original binding.
 The game keeps its stock geometry and gameplay.
 
-[Download on Forgejo](https://git.syntaxbyexample.com/intpa/gnw-render-fix/releases/tag/v0.1.1-experimental)
-· [Download on GitHub](https://github.com/crashbandicode/gnw-render-fix/releases/tag/v0.1.1-experimental)
+[Download on Forgejo](https://git.syntaxbyexample.com/intpa/gnw-render-fix/releases/tag/v0.1.2-experimental)
+· [Download on GitHub](https://github.com/crashbandicode/gnw-render-fix/releases/tag/v0.1.2-experimental)
 · [Benchmark & settings](EDEN_BENCHMARK.md)
 · [Technical validation](VALIDATION.md)
 
 ## Current release
+
+**gnw-render-fix v0.1.2-experimental** (2026-12-29). Maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed. Tested in Eden, not yet on a Switch. [Download](https://git.syntaxbyexample.com/intpa/gnw-render-fix/releases/tag/v0.1.2-experimental). The measurements below were recorded with v0.1.1.
 
 **gnw-render-fix v0.1.1-experimental** (2026-10-09) for players using stock Mr. Game & Watch. [Download](https://git.syntaxbyexample.com/intpa/gnw-render-fix/releases/tag/v0.1.1-experimental).
 
@@ -28,11 +30,11 @@ The game keeps its stock geometry and gameplay.
 ### Install
 
 1. Fully close Smash or Eden. Back up any older plugin outside the active plugins folder.
-2. Extract `gnw-render-fix-0.1.1-install.zip` at the SD root (in Eden, use the active profile’s SDMC).
+2. Extract `gnw-render-fix-0.1.2-install.zip` at the SD root (in Eden, use the active profile’s SDMC).
 3. The only installed file is `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libgnw_render_probe.nro`. The loose NRO is an alternative download.
 4. Keep all other downloads on your computer. They contain documentation, screenshots, benchmark results, source, debugging files and checksums.
 
-**Update** — Replace the old 0.1.0 NRO. Keep Skyline, ARCropolis and your saves.
+**Update** — Replace the old NRO. Keep Skyline, ARCropolis and your saves.
 
 **Uninstall** — Close Smash or Eden and remove the NRO from the plugins folder.
 
