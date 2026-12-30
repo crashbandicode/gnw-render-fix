@@ -1,6 +1,8 @@
 # G&W render fix — Rust Skyline NRO
 
-Version **0.1.1** fixes a Switch startup crash in the plugin's memory inspection.
+Version **0.1.2** is a maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed.
+
+Version **0.1.1** fixed a Switch startup crash in the plugin's memory inspection.
 Both inline system calls now declare the registers they can overwrite. The
 render-range optimization and its guards are unchanged. See
 [the crash diagnosis](SWITCH_BOOT_FIX.md) and [validation](VALIDATION.md).
